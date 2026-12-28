@@ -1,0 +1,9 @@
+.button { display: inline-flex; align-items: center; justify-content: space-between; gap: 22px; min-height: 50px; padding: 0 22px 0 21px; border: 1px solid transparent; border-radius: 40px; font-size: 15px; font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; white-space: nowrap; }
+.button > span[aria-hidden] { font-family: 'Segoe UI Symbol', var(--font-sans); font-size: 17px; font-weight: 400; }
+.accent { background: var(--accent); color: var(--ink); }
+.accent:hover { background: #ffe57a; }
+.dark { background: var(--ink); color: var(--white); }
+.dark:hover { background: var(--form); }
+.ghost { border-color: #9aa6a3; background: rgb(8 18 16 / 45%); color: var(--white); }
+.ghost:hover { background: rgb(255 255 255 / 12%); }
+.button:disabled { opacity: 0.6; cursor: wait; }

@@ -1,0 +1,32 @@
+.section { padding-block: 54px 45px; }
+.layout { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: 'head' 'list' 'more' 'github'; }
+.head { grid-area: head; }
+.head h2 { margin-top: 26px; font-size: clamp(34px, 10.8vw, 42px); line-height: 47px; letter-spacing: -0.059em; }
+.list { grid-area: list; display: grid; grid-template-columns: minmax(0, 1fr); gap: 19px; margin-top: 30px; }
+.github { grid-area: github; justify-self: start; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 20px; color: var(--green); font-size: 16px; font-weight: 700; letter-spacing: -0.022em; }
+.github:hover { text-decoration: underline; }
+.more { grid-area: more; justify-self: center; margin-top: 28px; }
+.card { display: block; }
+.card:hover h3 { color: var(--green); }
+.caption { display: grid; grid-template-columns: minmax(0, 1fr) auto 21px; column-gap: 24px; align-items: center; padding-top: 15px; }
+.caption h3 { font-size: 23px; line-height: 28px; letter-spacing: -0.059em; }
+.tag { font: 10.5px/16px var(--font-mono); letter-spacing: 0.05em; text-transform: uppercase; color: var(--green); }
+.arrow { font-size: 24px; line-height: 24px; }
+.caption p { grid-column: 1 / -1; margin-top: 5px; font-size: 14px; line-height: 20px; color: var(--muted); }
+
+@media (min-width: 768px) {
+  .layout { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'head github' 'list list' 'more more'; }
+  .github { align-self: end; justify-self: end; margin: 0 20px 0 0; font-size: 18px; }
+  .head h2 { font-size: 52px; line-height: 58px; }
+  .list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 24px; margin-top: 40px; }
+  .caption { column-gap: 40px; }
+}
+@media (min-width: 1024px) {
+  .section { padding-block: 93px 108px; }
+  .head h2 { margin-top: 30px; font-size: clamp(50px, 4.6vw, 66px); line-height: 72px; }
+  .list { row-gap: 47px; margin-top: 54px; }
+  .caption { padding-top: 16px; }
+  .caption h3 { font-size: 28px; line-height: 34px; }
+  .tag { font-size: 12px; }
+  .caption p { margin-top: 3px; font-size: 16px; line-height: 22px; }
+}

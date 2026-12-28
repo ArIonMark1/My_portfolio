@@ -1,78 +1,69 @@
-# React + TypeScript + Vite
+# Andrii Datsenko — сайт-портфоліо
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Сайт веброзробника італійською мовою: послуги та ціни, портфоліо, кейси проєктів і форма заявки.
 
-Currently, two official plugins are available:
+**Сайт:** https://arionmark1.github.io/My_portfolio/
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Сторінки
 
-## React Compiler
+| Адреса | Зміст |
+|---|---|
+| `/` | головна: послуги, проєкти, про автора, FAQ, контакти |
+| `/prezzi` | повний прайс |
+| `/progetti/<slug>` | сторінка проєкту: `irenbeauty`, `fondamenta`, `powerpulse`, `geekshop`, `movieworld` |
+| `/privacy` | політика конфіденційності (чернетка) |
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+## Стек
 
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
+React 19 · TypeScript · Vite 8 · React Router 8 · CSS Modules · Vitest · Testing Library · Playwright · axe · html-validate
 
-## Expanding the ESLint configuration
+Кожна сторінка під час збірки перетворюється на статичний HTML (пререндер) зі своїми title, description та Open Graph.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Запуск
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+Потрібен Node.js 22.22 або новіший.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm install
+npm run dev        # http://localhost:5173/My_portfolio/
+npm run build      # продакшн-збірка в dist/
+npm run preview    # перегляд збірки
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+## Тести
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npx playwright install chromium firefox webkit   # один раз
+npm run test:all
 ```
+
+| Команда | Що перевіряє |
+|---|---|
+| `npm run lint` | стиль коду |
+| `npm test` | дані, форму, поведінку компонентів і розмітку |
+| `npm run test:html` | коректність HTML у `dist/` (після збірки) |
+| `npm run test:e2e` | верстку на 320–1440 px, відповідність макетам, сценарії та доступність у трьох браузерах |
+
+## Як змінити вміст
+
+Увесь вміст лежить у `src/data/`:
+
+- ціни та послуги — `services.ts` (зміна ціни оновлює і головну, і прайс);
+- картки проєктів — `projects.ts`, їхні описи та посилання — `case-studies.ts`;
+- FAQ і етапи роботи — `content.ts`;
+- меню, email, GitHub — `site.ts`.
+
+Новий проєкт — це по одному запису в `projects.ts` і `case-studies.ts` з однаковим `slug`.
+
+## Форма заявки
+
+Зараз форма працює в демо-режимі й нічого не надсилає. Щоб підключити сервер, задайте `VITE_CONTACT_ENDPOINT` під час збірки.
+
+## Деплой
+
+Push у `main` запускає GitHub Actions (`.github/workflows/deploy.yml`) і публікує сайт на GitHub Pages.
+
+## Документація
+
+- `CLAUDE.md` — структура проєкту та правила роботи з ним.
+- `HISTORY.md` — історія змін і відкриті питання.

@@ -1,0 +1,34 @@
+.cover { display: grid; place-items: center; overflow: hidden; border-radius: 20px; }
+.card { aspect-ratio: 628 / 416; }
+.hero { aspect-ratio: 350 / 254; }
+@media (min-width: 768px) { .hero { aspect-ratio: 1280 / 557; } }
+
+.screen { width: 80.57%; aspect-ratio: 506 / 314; container-type: inline-size; }
+@media (min-width: 768px) { .hero .screen { width: 52.93%; } }
+
+/* 1cqw = 5.06px макета 506x314 */
+.canvas { position: relative; height: 100%; border-radius: 2.17cqw; white-space: nowrap; }
+.canvas > * { position: absolute; left: 4.74cqw; line-height: 1; }
+.brand { top: 4.7cqw; font-size: 2.96cqw; font-weight: 700; letter-spacing: -0.04em; }
+.headline { top: 16.2cqw; font-size: 7.11cqw; line-height: 7.9cqw !important; font-weight: 700; letter-spacing: -0.047em; }
+.note { top: 37.8cqw; font-size: 2.37cqw; }
+.canvas .cta { top: 47.8cqw; display: flex; align-items: center; justify-content: space-between; width: 27.9cqw; height: 6.72cqw; padding-inline: 3cqw 2.6cqw; border-radius: 4cqw; color: var(--white); font-size: 2.17cqw; font-weight: 700; }
+.canvas img { left: 54.5cqw; top: 1.98cqw; width: 43.5cqw; height: 58.1cqw; object-fit: cover; border-radius: 1.38cqw; }
+
+.beauty { background: #e4d6ca; color: #422d24; }
+.beauty .canvas { background: #fff8f2; }
+.beauty .brand { top: 4.6cqw; font: 400 3.75cqw var(--font-serif); }
+.beauty .headline { font: italic 400 7.31cqw var(--font-serif); line-height: 8.1cqw !important; }
+.beauty .cta { background: #744d3b; }
+.build { background: #dce3e7; color: var(--white); }
+.build .canvas { background: #0e2d3d; }
+.build .canvas .cta { background: #ff6a1a; color: #0b0b0b; }
+.sport { background: #e9e9e5; color: var(--white); }
+.sport .canvas { background: #181a1a; }
+.sport .cta { background: #f3592b; }
+.shop { background: #dbdff2; color: #14234b; }
+.shop .canvas { background: #eff1ff; }
+.shop .cta { background: #193370; }
+.movie { background: #c5d8d6; color: var(--white); }
+.movie .canvas { background: #0d292d; }
+.movie .canvas .cta { background: #ffcd63; color: var(--ink); }

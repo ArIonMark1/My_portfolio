@@ -1,0 +1,17 @@
+.section { padding-block: 56px 58px; background: var(--section); }
+.grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 37px; }
+.grid h2 { margin-top: 19px; font-size: clamp(28px, 9vw, 35px); line-height: 40px; letter-spacing: -0.059em; }
+.item { border-top: 1px solid #bbcbc4; }
+.item button { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 70px; padding: 0; border: 0; background: none; text-align: left; font-size: 16px; font-weight: 700; letter-spacing: -0.029em; }
+.item button span { min-width: 16px; font-size: 28px; font-weight: 400; color: var(--green); text-align: center; }
+.item button:hover { color: var(--green); }
+.item p { margin-top: -10px; padding: 0 16px 19px 0; font-size: 15px; line-height: 21px; letter-spacing: -0.007em; color: var(--muted); }
+
+@media (min-width: 1024px) {
+  .section { padding-block: 83px 75px; }
+  .grid { grid-template-columns: minmax(0, 538fr) minmax(0, 742fr); gap: 0; align-items: start; }
+  .grid h2 { max-width: 300px; margin-top: 25px; padding-bottom: 0; font-size: clamp(44px, 3.9vw, 56px); line-height: 61px; }
+  .grid > div:first-child { padding-top: 11px; }
+  .item button { min-height: 74px; font-size: clamp(18px, 1.46vw, 21px); letter-spacing: -0.022em; }
+  .item p { margin-top: -14px; padding: 0 64px 33px 0; font-size: 17px; line-height: 26px; }
+}

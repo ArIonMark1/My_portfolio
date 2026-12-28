@@ -1,0 +1,8 @@
+.footer { display: flex; align-items: center; justify-content: space-between; min-height: 85px; font-size: 15px; color: var(--muted); }
+.github { display: none; }
+.top { min-height: 44px; min-width: 88px; padding: 0; border: 0; background: none; color: var(--ink); font-weight: 700; letter-spacing: -0.022em; }
+@media (min-width: 768px) {
+  .footer { display: grid; grid-template-columns: 1fr auto 1fr; min-height: 95px; }
+  .github { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; min-width: 88px; }
+  .top { justify-self: end; }
+}

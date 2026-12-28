@@ -1,0 +1,29 @@
+.case { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: 'back' 'intro' 'cover' 'steps' 'stack' 'visit'; padding-top: 12px; padding-bottom: 103px; }
+.back { grid-area: back; justify-self: start; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--green); font-size: 16px; font-weight: 700; letter-spacing: -0.024em; }
+.intro { grid-area: intro; margin-top: 39px; }
+.intro h1 { margin-top: 23px; font-size: clamp(42px, 14vw, 55px); line-height: 62px; letter-spacing: -0.059em; }
+.intro h1 + p { margin-top: 20px; font-size: 20px; line-height: 26px; letter-spacing: -0.035em; color: var(--muted); }
+.cover { grid-area: cover; margin-top: 40px; }
+.steps { grid-area: steps; margin-top: 48px; }
+.steps li { display: grid; grid-template-columns: 39px minmax(0, 1fr); align-content: start; align-items: baseline; min-height: 193px; padding-top: 18px; border-top: 1px solid var(--line); }
+.steps span { font: 13px/30px var(--font-mono); letter-spacing: 0.04em; color: var(--green); }
+.steps h2 { font-size: 25px; line-height: 30px; letter-spacing: -0.059em; }
+.steps p { grid-column: 1 / -1; margin-top: 22px; max-width: 320px; font-size: 16px; line-height: 23px; letter-spacing: -0.012em; color: var(--muted); }
+.stack { grid-area: stack; display: flex; flex-wrap: wrap; row-gap: 0; font: 12px/16px var(--font-mono); letter-spacing: 0.045em; text-transform: uppercase; color: var(--green); }
+.stack li:not(:last-child)::after { content: '/'; padding-inline: 0.7em; }
+.visit { grid-area: visit; justify-self: start; min-width: 171px; min-height: 54px; margin-top: 58px; }
+
+@media (min-width: 768px) {
+  .case { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'back back' 'intro visit' 'cover cover' 'steps steps' 'stack stack'; }
+  .intro { margin-top: 69px; }
+  .intro h1 { margin-top: 35px; font-size: clamp(64px, 6.67vw, 96px); line-height: 106px; }
+  .intro h1 + p { margin-top: 23px; font-size: clamp(22px, 2.15vw, 31px); line-height: 40px; letter-spacing: -0.023em; }
+  .visit { align-self: center; margin: 40px 12px 0 24px; min-width: 188px; }
+  .cover { margin-top: 59px; }
+  .steps { margin-top: 59px; }
+  .steps li { grid-template-columns: 73px minmax(0, 396fr) minmax(0, 811fr); min-height: 143px; padding-top: 30px; }
+  .steps h2 { font-size: clamp(25px, 2.22vw, 32px); line-height: 38px; }
+  .steps p { grid-column: 3; margin: 0; max-width: 668px; font-size: clamp(16px, 1.39vw, 20px); line-height: 30px; align-self: start; }
+  .stack { margin-top: 20px; font-size: 14px; }
+  .case { padding-bottom: 62px; }
+}

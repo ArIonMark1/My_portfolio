@@ -1,0 +1,59 @@
+.section { padding-block: 54px 41px; background: var(--section); }
+.head h2 { margin-top: 18px; max-width: 300px; font-size: 43px; line-height: 47px; letter-spacing: -0.059em; }
+.head p { margin-top: 20px; max-width: 330px; font-size: 16px; line-height: 23px; letter-spacing: -0.017em; color: var(--muted); }
+.cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 17px; margin-top: 30px; }
+
+.card { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: start; padding: 26px 22px 15px; border: 1px solid #dde4dd; border-radius: 22px; background: var(--white); }
+.card > * { grid-column: 1 / -1; }
+.kicker { grid-area: 1 / 1; font: 12px/16px var(--font-mono); letter-spacing: 0.045em; color: var(--green); white-space: pre-wrap; word-spacing: 0.25em; }
+.card > .icon { grid-area: 1 / 2; width: 24px; height: 24px; color: var(--green); }
+.card h3 { margin-top: 20px; font-size: 29px; line-height: 36px; letter-spacing: -0.059em; }
+.price { display: flex; align-items: baseline; gap: 8px; margin-top: 3px; }
+.price small { font-size: 16px; color: var(--muted); }
+.price strong { font-size: 32px; line-height: 40px; letter-spacing: -0.05em; }
+.summary { margin-top: 15px; max-width: 300px; font-size: 16px; line-height: 22px; letter-spacing: -0.018em; color: var(--muted); }
+.card ul { margin-top: 21px; padding-top: 13px; border-top: 1px solid var(--line); }
+.card li { display: flex; gap: 12px; font-size: 15px; line-height: 26px; }
+.card li::before { content: '✓'; width: 12px; color: var(--green); }
+.action { display: flex; align-items: center; justify-content: space-between; min-height: 44px; margin-top: 15px; font-size: 16px; font-weight: 700; letter-spacing: -0.022em; }
+.action span { color: var(--green); font-size: 23px; font-weight: 400; }
+.action:hover { color: var(--green); }
+
+.featured { border-color: var(--ink); background: var(--ink); color: var(--white); }
+.featured .kicker, .featured .icon, .featured li::before, .featured .action span { color: var(--accent); }
+.featured .price small, .featured .summary { color: var(--on-dark-muted); }
+.featured ul { border-color: #415453; }
+.featured .action:hover { color: var(--accent); }
+
+.banner { margin-top: 17px; padding: 18px 20px 6px; border-radius: 20px; background: #ddede6; }
+.banner h3 { font-size: 20px; letter-spacing: -0.035em; }
+.banner p { margin-top: 4px; font-size: 14px; line-height: 19px; letter-spacing: -0.014em; color: var(--muted); }
+.wide { display: none; }
+.banner .all { gap: 14px; min-height: 44px; margin-top: 10px; padding: 0; background: none; color: var(--green); font-size: 16px; }
+.banner .all:hover { text-decoration: underline; }
+
+@media (min-width: 768px) {
+  .head h2 { max-width: none; font-size: 52px; line-height: 58px; }
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .wide { display: inline; }
+}
+@media (min-width: 1024px) {
+  .section { padding-block: 87px 90px; }
+  .head { display: grid; grid-template-columns: minmax(0, 864fr) minmax(0, 416fr); align-items: start; }
+  .head h2 { margin-top: 26px; font-size: clamp(50px, 4.6vw, 66px); line-height: 72px; }
+  .head p { margin-top: 33px; max-width: 360px; font-size: clamp(16px, 1.32vw, 19px); line-height: 28px; }
+  .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 1.74vw, 25px); margin-top: 49px; }
+  .card { min-height: 428px; padding: 32px clamp(18px, 2.08vw, 30px) 24px; }
+  .card > .icon { width: 30px; height: 30px; margin: -4px 0 0; }
+  .card h3 { margin-top: 20px; font-size: clamp(26px, 2.3vw, 33px); line-height: 40px; }
+  .price { margin-top: 4px; }
+  .price strong { font-size: clamp(30px, 2.64vw, 38px); line-height: 44px; }
+  .summary { margin-top: 14px; min-height: 48px; font-size: clamp(15px, 1.18vw, 17px); line-height: 24px; }
+  .card ul { margin-top: 19px; padding-top: 18px; }
+  .action { margin-top: 20px; }
+  .banner { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 116px; margin-top: 34px; padding: 20px 43px 20px 32px; }
+  .banner h3 { font-size: 25px; letter-spacing: -0.028em; }
+  .banner p { margin-top: 2px; font-size: 16px; line-height: 22px; }
+  .banner .all { flex: none; min-width: 197px; min-height: 54px; margin: 0; padding: 0 22px 0 21px; background: var(--ink); color: var(--white); font-size: 15px; }
+  .banner .all:hover { background: var(--form); text-decoration: none; }
+}

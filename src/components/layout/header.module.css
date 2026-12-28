@@ -1,0 +1,24 @@
+.header { display: flex; align-items: center; justify-content: space-between; min-height: 80px; gap: 12px; }
+.logo { display: inline-flex; align-items: center; gap: 13px; min-height: 44px; font-size: 20px; font-weight: 700; letter-spacing: -0.058em; white-space: nowrap; }
+.logo svg { width: 24px; height: 24px; stroke: var(--green); stroke-width: 2; flex: none; }
+.nav, .header .cta { display: none; }
+.toggle { position: relative; display: inline-flex; align-items: center; gap: 9px; height: 40px; padding: 0 14px; border: 0; border-radius: 22px; background: var(--ink); color: var(--white); font-size: 14px; font-weight: 700; }
+.toggle::after { content: ''; position: absolute; inset: -2px 0; }
+.burger { width: 14px; height: 7.5px; border-block: 1.5px solid currentColor; }
+.menu { width: min(100% - 20px, 420px); margin: 10px auto auto; padding: 20px; border: 0; border-radius: 22px; background: var(--ink); color: var(--white); }
+.menu::backdrop { background: rgb(8 18 16 / 60%); }
+.menu li a { display: flex; align-items: center; min-height: 52px; border-top: 1px solid #42605c; font-size: 20px; font-weight: 700; }
+.close { display: flex; align-items: center; gap: 8px; min-height: 44px; margin: 0 0 8px auto; padding: 0 16px; border: 1px solid #9aa6a3; border-radius: 22px; background: none; }
+
+@media (min-width: 1024px) {
+  .header { display: grid; grid-template-columns: 1fr auto 1fr; min-height: 98px; }
+  .logo { justify-self: start; gap: clamp(10px, 1.18vw, 17px); font-size: clamp(21px, 1.74vw, 25px); letter-spacing: -0.046em; }
+  .logo svg { width: 32px; height: 32px; }
+  .toggle { display: none; }
+  .nav { display: block; }
+  .nav ul { display: flex; gap: clamp(0px, calc(10.8vw - 111px), 45px); }
+  .nav a { display: flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding-inline: 8px; font-size: 16px; font-weight: 700; letter-spacing: -0.022em; }
+  .nav a:hover { color: var(--green); }
+  .header .cta { display: inline-flex; justify-self: end; min-width: 162px; padding-right: 18px; }
+}
+@media (min-width: 1440px) { .nav { transform: translateX(16px); } }
