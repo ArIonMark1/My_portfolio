@@ -9,8 +9,9 @@ export function About() {
         <div className={styles.bio}>
           <SectionLabel onDark>Chi sono</SectionLabel>
           <h2 id="profilo-title">Andrii Datsenko</h2>
-          <p>Ho studiato marketing e sviluppo siti web. Parto da quello che vuoi far fare ai clienti, dalla prima richiesta fino all’acquisto.</p>
-          <p>Lavoro con React, TypeScript e Django. Seguo in prima persona lo sviluppo, i test e il lancio del sito.</p>
+          <p>Prima del codice ho studiato marketing. Per questo parto dai tuoi clienti: cosa cercano, cosa li convince e cosa devono fare sul sito.</p>
+          <p>Sviluppo con React, TypeScript, Node.js e Django: interfacce veloci, moduli che controllano i dati, integrazioni via API e database.</p>
+          <p>Ti seguo in prima persona, dalla prima idea ai test e al lancio. Possiamo parlare in italiano, ucraino o inglese.</p>
         </div>
         <ol className={styles.steps}>
           {PROCESS_STEPS.map((step, index) => (

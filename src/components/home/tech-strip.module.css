@@ -1,13 +1,33 @@
-.strip { display: flex; align-items: center; justify-content: space-between; min-height: 70px; color: var(--muted); font-size: 16px; font-weight: 700; letter-spacing: -0.03em; }
-.strip li + li { display: flex; flex: 1; justify-content: space-between; align-items: center; }
-.strip li + li::before { content: '✳'; margin-inline: auto; padding-inline: 6px; color: var(--green); font-size: 14px; font-weight: 400; }
-.strip li.wide, .wideInline { display: none; }
+.strip { display: flex; align-items: center; gap: 8px; min-height: 70px; color: var(--muted); font-size: 16px; font-weight: 700; letter-spacing: -0.03em; }
+.viewport { flex: 1; min-width: 0; overflow: hidden; mask-image: linear-gradient(to right, transparent, #000 32px, #000 calc(100% - 32px), transparent); }
+/* Два однакові списки: зсув на -50% повертає стрічку в початковий вигляд без стрибка. */
+.track { display: flex; width: max-content; animation: scroll 45s linear infinite; }
+.paused { animation-play-state: paused; }
+.list { display: flex; flex-shrink: 0; align-items: center; white-space: nowrap; }
+.list li { display: flex; align-items: center; }
+.list li::after { content: '✳'; padding-inline: 18px; color: var(--green); font-size: 14px; font-weight: 400; }
+.toggle { display: grid; flex-shrink: 0; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: transparent; color: var(--green); font-size: 11px; }
+.toggle:hover { border-color: var(--green); }
+
+@keyframes scroll { to { transform: translateX(-50%); } }
+
+@media (hover: hover) {
+  .viewport:hover .track { animation-play-state: paused; }
+}
 @media (min-width: 768px) {
   .strip { font-size: clamp(17px, 1.67vw, 24px); }
-  .strip li.wide { display: flex; }
-  .wideInline { display: inline; white-space: pre; }
+  .list li::after { padding-inline: 28px; }
 }
 @media (min-width: 1024px) {
-  .strip { min-height: 115px; padding-inline: calc(var(--gutter) + 5px); }
-  .strip li + li::before { font-size: 20px; }
+  .strip { gap: 16px; min-height: 115px; }
+  .list li::after { font-size: 20px; }
+}
+/* Без руху: один список, перенесений на рядки. */
+@media (prefers-reduced-motion: reduce) {
+  .viewport { mask-image: none; }
+  .track { width: auto; animation: none; }
+  .list { flex-shrink: 1; flex-wrap: wrap; justify-content: center; row-gap: 6px; padding-block: 16px; white-space: normal; }
+  .list li::after { padding-inline: 12px; }
+  .list li:last-child::after { content: none; }
+  .copy, .toggle { display: none; }
 }

@@ -13,6 +13,8 @@ export const NAV_ITEMS = [
   { label: 'FAQ', to: '/#faq' },
 ] as const
 
-export const TECH_STACK = ['React', 'TypeScript', 'Next.js', 'Node.js', 'Django', 'REST API'] as const
-/** Скорочений перелік із мобільного макета. */
-export const TECH_STACK_MOBILE: readonly string[] = ['React', 'Next.js', 'Django', 'API']
+/** Основні інструменти з резюме (+ Next.js з кейсу Fondamenta) для бігучої стрічки під hero. */
+export const TECH_STACK = [
+  'React', 'TypeScript', 'JavaScript', 'Next.js', 'Redux Toolkit', 'Node.js', 'Django', 'Python',
+  'REST API', 'MongoDB', 'MySQL', 'SCSS', 'GSAP', 'Vite', 'Git',
+] as const

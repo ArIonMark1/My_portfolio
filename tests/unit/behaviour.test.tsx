@@ -2,6 +2,7 @@ import { screen, waitFor, within } from '@testing-library/react'
 import type { UserEvent } from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import { CASE_STUDIES } from '../../src/data/case-studies'
+import { TECH_STACK } from '../../src/data/site'
 import { renderApp } from './render'
 
 const select = () => screen.getByLabelText<HTMLSelectElement>('Servizio')
@@ -43,6 +44,25 @@ describe('FAQ', () => {
     expect(screen.getByText(/calendario con le tappe/)).toBeVisible()
     await user.click(first)
     expect(screen.getByText(/si calcolano a parte/)).not.toBeVisible()
+  })
+})
+
+describe('стрічка технологій', () => {
+  it('кожен інструмент озвучується один раз, копія для циклу прихована', () => {
+    renderApp('/')
+    const items = within(screen.getByRole('list', { name: 'Tecnologie' })).getAllByRole('listitem')
+    expect(items.map((item) => item.textContent)).toEqual([...TECH_STACK])
+    expect(screen.getAllByRole('list', { name: 'Tecnologie' })).toHaveLength(1)
+  })
+
+  it('кнопка паузи перемикає aria-pressed', async () => {
+    const { user } = renderApp('/')
+    const pause = screen.getByRole('button', { name: 'Ferma lo scorrimento' })
+    expect(pause).toHaveAttribute('aria-pressed', 'false')
+    await user.click(pause)
+    expect(pause).toHaveAttribute('aria-pressed', 'true')
+    await user.click(pause)
+    expect(pause).toHaveAttribute('aria-pressed', 'false')
   })
 })
 

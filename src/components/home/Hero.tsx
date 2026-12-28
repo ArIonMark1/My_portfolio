@@ -15,7 +15,7 @@ export function Hero() {
           <span>web <em>freelance.</em></span>
         </h1>
         <p className={styles.lead}>
-          Sono Andrii Datsenko. Creo siti, negozi online e app per aiutarti a vendere, ricevere richieste e gestire le prenotazioni.
+          Sono Andrii Datsenko. Unisco marketing e sviluppo: creo siti, negozi online e web app pensati per portarti richieste, vendite e prenotazioni.
         </p>
         <div className={styles.actions}>
           <Link to={{ hash: '#contatti' }} className={`${button.button} ${button.accent} ${styles.quote}`}>

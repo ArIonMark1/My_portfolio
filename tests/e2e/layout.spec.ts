@@ -79,6 +79,32 @@ test('меню: desktop — навігація, нижче 1024 — кнопка
   await expect(page.getByRole('button', { name: 'Menu' })).toBeVisible()
 })
 
+test('бігуча стрічка: рухається, зупиняється кнопкою, не розширює сторінку', async ({ page }) => {
+  for (const width of [390, 1440]) {
+    await open(page, './', width)
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
+    await page.mouse.move(0, 0) // курсор після попереднього кліку зупинив би стрічку наведенням
+    const track = page.getByRole('list', { name: 'Tecnologie' }).locator('..')
+    const state = () => track.evaluate((el) => (getComputedStyle(el).animationName === 'none' ? 'none' : getComputedStyle(el).animationPlayState))
+
+    expect(await state()).toBe('running')
+    // Один список ширший за екран, інакше на стику циклу була б порожнеча.
+    expect(await track.evaluate((el) => el.firstElementChild!.getBoundingClientRect().width)).toBeGreaterThan(width)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
+
+    await page.getByRole('button', { name: 'Ferma lo scorrimento' }).click()
+    expect(await state()).toBe('paused')
+  }
+})
+
+test('reduced motion: стрічка стоїть, усі інструменти видно, кнопки паузи немає', async ({ page }) => {
+  await open(page, './', 390)
+  const list = page.getByRole('list', { name: 'Tecnologie' })
+  expect(await list.locator('..').evaluate((el) => getComputedStyle(el).animationName)).toBe('none')
+  for (const item of await list.getByRole('listitem').all()) await expect(item).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Ferma lo scorrimento' })).toBeHidden()
+})
+
 test('до 360px кнопки hero стоять одна під одною', async ({ page }) => {
   await open(page, './', 320)
   const quote = await page.getByRole('link', { name: /preventivo$/i }).first().boundingBox()
